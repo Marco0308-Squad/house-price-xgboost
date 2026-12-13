@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth — Ames house price estimator</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 15.5 16 5l12 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.5 13.5V27h17V13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 27v-7h6v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Hearth</span>
+        <span class="brand-sub">Ames property estimator</span>
+      </a>
+      <div class="chips">
+        <span class="chip">Ames, Iowa</span>
+        <span class="chip chip-dark">XGBoost</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">House price prediction</p>
+        <h1>What is this<br>home worth?</h1>
+        <p class="lede">
+          A gradient-boosted model estimates the sale price from 19 property details.
+          Trained on 1,458 recorded Ames sales from 2006–2010.
+        </p>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="hero-stat"><strong>—</strong><span>test R²</span></div>
+        <div class="hero-stat"><strong>—</strong><span>avg. error</span></div>
+        <div class="hero-stat"><strong>1,458</strong><span>real sales</span></div>
+      </div>
+    </section>
+
+    <div id="error-banner" class="error-banner" hidden role="alert"></div>
+
+    <main class="layout">
+      <section class="panel form-panel" id="form-panel">
+        <div class="form-head">
+          <div>
+            <h2>Property details</h2>
+            <p class="form-sub">Estimates update automatically as you edit.</p>
+          </div>
+          <div class="presets" id="presets" aria-label="Example homes"></div>
+        </div>
+        <form id="property-form" autocomplete="off"></form>
+        <p class="form-note">
+          All fields are pre-filled with typical Ames values — change what you know.
+        </p>
+      </section>
+
+      <aside class="result" id="result" aria-live="polite">
+        <div class="result-head">
+          <span class="result-label">Estimated sale price</span>
+          <span class="result-badge">80% interval</span>
+        </div>
+        <div class="price" id="price">$—</div>
+        <p class="range" id="range">Preparing estimate…</p>
+
+        <div class="result-rows">
+          <div class="res-row"><span>Price per sq ft</span><strong id="ppsf">—</strong></div>
+          <div class="res-row"><span>Living area</span><strong id="area">—</strong></div>
+        </div>
+
+        <p class="result-foot" id="result-foot">Trained on 1,458 Ames sales.</p>
+        <div class="result-error" id="result-error" hidden></div>
+      </aside>
+    </main>
+
+    <section class="accuracy">
+      <div class="accuracy-copy">
+        <p class="kicker">Model check</p>
+        <h2>How accurate is it?</h2>
+        <p class="accuracy-sub" id="accuracy-sub">
+          Every number below comes from homes the model never saw during training.
+        </p>
+      </div>
+      <div class="accuracy-stats">
+        <div class="big-stat"><strong id="acc-r2">—</strong><span>R²</span></div>
+        <div class="big-stat"><strong id="acc-mae">—</strong><span>mean abs. error</span></div>
+        <div class="big-stat"><strong id="acc-rmse">—</strong><span>RMSE</span></div>
+      </div>
+      <div class="accuracy-table">
+        <table>
+          <thead>
+            <tr><th>Model</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">R²</th></tr>
+          </thead>
+          <tbody id="accuracy-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Data: Ames Housing (OpenML 42165) · XGBoost + Flask</span>
+      <span>Demo only — not a substitute for a professional appraisal.</span>
+    </footer>
+  </div>
+</body>
+</html>

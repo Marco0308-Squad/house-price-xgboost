@@ -1,0 +1,55 @@
+{
+  "data": {
+    "name": "Ames Housing",
+    "location": "Ames, Iowa",
+    "rows": 1458,
+    "years": "2006\u20132010",
+    "source": "OpenML 42165",
+    "target": "SalePrice",
+    "currency": "USD"
+  },
+  "model": {
+    "name": "XGBoost",
+    "best_iteration": 332,
+    "n_estimators_cap": 3000,
+    "learning_rate": 0.03,
+    "max_depth": 4,
+    "train_seconds": 0.19
+  },
+  "metrics": {
+    "XGBoost": {
+      "MAE": 15993.89,
+      "RMSE": 22244.28,
+      "MedAE": 11222.93,
+      "MAPE_pct": 9.98,
+      "R2": 0.9104
+    },
+    "Linear regression": {
+      "MAE": 17210.07,
+      "RMSE": 23646.08,
+      "MedAE": 11851.36,
+      "MAPE_pct": 10.64,
+      "R2": 0.8988
+    },
+    "Random forest": {
+      "MAE": 17556.26,
+      "RMSE": 24685.77,
+      "MedAE": 11824.45,
+      "MAPE_pct": 10.85,
+      "R2": 0.8897
+    },
+    "Mean baseline": {
+      "MAE": 57045.0,
+      "RMSE": 76335.18,
+      "MedAE": 39253.03,
+      "MAPE_pct": 34.35,
+      "R2": -0.0549
+    }
+  },
+  "improvement_over_mean_pct": 71.96,
+  "residual_quantiles": {
+    "q10": -0.129857896219632,
+    "q90": 0.1378862897516717
+  },
+  "test_rows": 292
+}
